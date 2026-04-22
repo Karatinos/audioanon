@@ -1,0 +1,695 @@
+{
+  "asr_model": "gigaam-v3:e2e_rnnt",
+  "filename": "11_42_00-11_43_03.wav",
+  "result": {
+    "utterances": [
+      {
+        "transcription": "Вот это любимый продукт сейчас, простите.",
+        "boundaries": [
+          0.0,
+          20.0
+        ]
+      },
+      {
+        "transcription": "Ой, подождите. А вот нет, нет, мне нужен чек отдельно вот на это. Да, пожалуйста. Это отдельно чек вот на это всё, да? Ой, отлично. Так, хорошо.",
+        "boundaries": [
+          20.0,
+          40.0
+        ]
+      },
+      {
+        "transcription": "Да-да, всё опять же также. Это я давала, да? Да, мы пробили его ещё разочек. Связь банком теряется. Так, это как бы отдельно идёт.",
+        "boundaries": [
+          40.0,
+          60.0
+        ]
+      },
+      {
+        "transcription": "Сейчас он, э-э, он посчитался как любимый. Да, восемьдесят четыре. А, и остался любимый. И остался. Хорошо. Только один раз можно сутки менять. А? Один",
+        "boundaries": [
+          60.0,
+          68.992
+        ]
+      }
+    ],
+    "word_timestamps": [
+      {
+        "word": "Вот",
+        "start": 0.0,
+        "end": 3.333,
+        "utterance_index": 0,
+        "char_start": 0,
+        "char_end": 3
+      },
+      {
+        "word": "это",
+        "start": 3.333,
+        "end": 6.667,
+        "utterance_index": 0,
+        "char_start": 4,
+        "char_end": 7
+      },
+      {
+        "word": "любимый",
+        "start": 6.667,
+        "end": 10.0,
+        "utterance_index": 0,
+        "char_start": 8,
+        "char_end": 15
+      },
+      {
+        "word": "продукт",
+        "start": 10.0,
+        "end": 13.333,
+        "utterance_index": 0,
+        "char_start": 16,
+        "char_end": 23
+      },
+      {
+        "word": "сейчас",
+        "start": 13.333,
+        "end": 16.667,
+        "utterance_index": 0,
+        "char_start": 24,
+        "char_end": 30
+      },
+      {
+        "word": "простите",
+        "start": 16.667,
+        "end": 20.0,
+        "utterance_index": 0,
+        "char_start": 32,
+        "char_end": 40
+      },
+      {
+        "word": "Ой",
+        "start": 20.0,
+        "end": 20.741,
+        "utterance_index": 1,
+        "char_start": 0,
+        "char_end": 2
+      },
+      {
+        "word": "подождите",
+        "start": 20.741,
+        "end": 21.481,
+        "utterance_index": 1,
+        "char_start": 4,
+        "char_end": 13
+      },
+      {
+        "word": "А",
+        "start": 21.481,
+        "end": 22.222,
+        "utterance_index": 1,
+        "char_start": 15,
+        "char_end": 16
+      },
+      {
+        "word": "вот",
+        "start": 22.222,
+        "end": 22.963,
+        "utterance_index": 1,
+        "char_start": 17,
+        "char_end": 20
+      },
+      {
+        "word": "нет",
+        "start": 22.963,
+        "end": 23.704,
+        "utterance_index": 1,
+        "char_start": 21,
+        "char_end": 24
+      },
+      {
+        "word": "нет",
+        "start": 23.704,
+        "end": 24.444,
+        "utterance_index": 1,
+        "char_start": 26,
+        "char_end": 29
+      },
+      {
+        "word": "мне",
+        "start": 24.444,
+        "end": 25.185,
+        "utterance_index": 1,
+        "char_start": 31,
+        "char_end": 34
+      },
+      {
+        "word": "нужен",
+        "start": 25.185,
+        "end": 25.926,
+        "utterance_index": 1,
+        "char_start": 35,
+        "char_end": 40
+      },
+      {
+        "word": "чек",
+        "start": 25.926,
+        "end": 26.667,
+        "utterance_index": 1,
+        "char_start": 41,
+        "char_end": 44
+      },
+      {
+        "word": "отдельно",
+        "start": 26.667,
+        "end": 27.407,
+        "utterance_index": 1,
+        "char_start": 45,
+        "char_end": 53
+      },
+      {
+        "word": "вот",
+        "start": 27.407,
+        "end": 28.148,
+        "utterance_index": 1,
+        "char_start": 54,
+        "char_end": 57
+      },
+      {
+        "word": "на",
+        "start": 28.148,
+        "end": 28.889,
+        "utterance_index": 1,
+        "char_start": 58,
+        "char_end": 60
+      },
+      {
+        "word": "это",
+        "start": 28.889,
+        "end": 29.63,
+        "utterance_index": 1,
+        "char_start": 61,
+        "char_end": 64
+      },
+      {
+        "word": "Да",
+        "start": 29.63,
+        "end": 30.37,
+        "utterance_index": 1,
+        "char_start": 66,
+        "char_end": 68
+      },
+      {
+        "word": "пожалуйста",
+        "start": 30.37,
+        "end": 31.111,
+        "utterance_index": 1,
+        "char_start": 70,
+        "char_end": 80
+      },
+      {
+        "word": "Это",
+        "start": 31.111,
+        "end": 31.852,
+        "utterance_index": 1,
+        "char_start": 82,
+        "char_end": 85
+      },
+      {
+        "word": "отдельно",
+        "start": 31.852,
+        "end": 32.593,
+        "utterance_index": 1,
+        "char_start": 86,
+        "char_end": 94
+      },
+      {
+        "word": "чек",
+        "start": 32.593,
+        "end": 33.333,
+        "utterance_index": 1,
+        "char_start": 95,
+        "char_end": 98
+      },
+      {
+        "word": "вот",
+        "start": 33.333,
+        "end": 34.074,
+        "utterance_index": 1,
+        "char_start": 99,
+        "char_end": 102
+      },
+      {
+        "word": "на",
+        "start": 34.074,
+        "end": 34.815,
+        "utterance_index": 1,
+        "char_start": 103,
+        "char_end": 105
+      },
+      {
+        "word": "это",
+        "start": 34.815,
+        "end": 35.556,
+        "utterance_index": 1,
+        "char_start": 106,
+        "char_end": 109
+      },
+      {
+        "word": "всё",
+        "start": 35.556,
+        "end": 36.296,
+        "utterance_index": 1,
+        "char_start": 110,
+        "char_end": 113
+      },
+      {
+        "word": "да",
+        "start": 36.296,
+        "end": 37.037,
+        "utterance_index": 1,
+        "char_start": 115,
+        "char_end": 117
+      },
+      {
+        "word": "Ой",
+        "start": 37.037,
+        "end": 37.778,
+        "utterance_index": 1,
+        "char_start": 119,
+        "char_end": 121
+      },
+      {
+        "word": "отлично",
+        "start": 37.778,
+        "end": 38.519,
+        "utterance_index": 1,
+        "char_start": 123,
+        "char_end": 130
+      },
+      {
+        "word": "Так",
+        "start": 38.519,
+        "end": 39.259,
+        "utterance_index": 1,
+        "char_start": 132,
+        "char_end": 135
+      },
+      {
+        "word": "хорошо",
+        "start": 39.259,
+        "end": 40.0,
+        "utterance_index": 1,
+        "char_start": 137,
+        "char_end": 143
+      },
+      {
+        "word": "Да-да",
+        "start": 40.0,
+        "end": 40.833,
+        "utterance_index": 2,
+        "char_start": 0,
+        "char_end": 5
+      },
+      {
+        "word": "всё",
+        "start": 40.833,
+        "end": 41.667,
+        "utterance_index": 2,
+        "char_start": 7,
+        "char_end": 10
+      },
+      {
+        "word": "опять",
+        "start": 41.667,
+        "end": 42.5,
+        "utterance_index": 2,
+        "char_start": 11,
+        "char_end": 16
+      },
+      {
+        "word": "же",
+        "start": 42.5,
+        "end": 43.333,
+        "utterance_index": 2,
+        "char_start": 17,
+        "char_end": 19
+      },
+      {
+        "word": "также",
+        "start": 43.333,
+        "end": 44.167,
+        "utterance_index": 2,
+        "char_start": 20,
+        "char_end": 25
+      },
+      {
+        "word": "Это",
+        "start": 44.167,
+        "end": 45.0,
+        "utterance_index": 2,
+        "char_start": 27,
+        "char_end": 30
+      },
+      {
+        "word": "я",
+        "start": 45.0,
+        "end": 45.833,
+        "utterance_index": 2,
+        "char_start": 31,
+        "char_end": 32
+      },
+      {
+        "word": "давала",
+        "start": 45.833,
+        "end": 46.667,
+        "utterance_index": 2,
+        "char_start": 33,
+        "char_end": 39
+      },
+      {
+        "word": "да",
+        "start": 46.667,
+        "end": 47.5,
+        "utterance_index": 2,
+        "char_start": 41,
+        "char_end": 43
+      },
+      {
+        "word": "Да",
+        "start": 47.5,
+        "end": 48.333,
+        "utterance_index": 2,
+        "char_start": 45,
+        "char_end": 47
+      },
+      {
+        "word": "мы",
+        "start": 48.333,
+        "end": 49.167,
+        "utterance_index": 2,
+        "char_start": 49,
+        "char_end": 51
+      },
+      {
+        "word": "пробили",
+        "start": 49.167,
+        "end": 50.0,
+        "utterance_index": 2,
+        "char_start": 52,
+        "char_end": 59
+      },
+      {
+        "word": "его",
+        "start": 50.0,
+        "end": 50.833,
+        "utterance_index": 2,
+        "char_start": 60,
+        "char_end": 63
+      },
+      {
+        "word": "ещё",
+        "start": 50.833,
+        "end": 51.667,
+        "utterance_index": 2,
+        "char_start": 64,
+        "char_end": 67
+      },
+      {
+        "word": "разочек",
+        "start": 51.667,
+        "end": 52.5,
+        "utterance_index": 2,
+        "char_start": 68,
+        "char_end": 75
+      },
+      {
+        "word": "Связь",
+        "start": 52.5,
+        "end": 53.333,
+        "utterance_index": 2,
+        "char_start": 77,
+        "char_end": 82
+      },
+      {
+        "word": "банком",
+        "start": 53.333,
+        "end": 54.167,
+        "utterance_index": 2,
+        "char_start": 83,
+        "char_end": 89
+      },
+      {
+        "word": "теряется",
+        "start": 54.167,
+        "end": 55.0,
+        "utterance_index": 2,
+        "char_start": 90,
+        "char_end": 98
+      },
+      {
+        "word": "Так",
+        "start": 55.0,
+        "end": 55.833,
+        "utterance_index": 2,
+        "char_start": 100,
+        "char_end": 103
+      },
+      {
+        "word": "это",
+        "start": 55.833,
+        "end": 56.667,
+        "utterance_index": 2,
+        "char_start": 105,
+        "char_end": 108
+      },
+      {
+        "word": "как",
+        "start": 56.667,
+        "end": 57.5,
+        "utterance_index": 2,
+        "char_start": 109,
+        "char_end": 112
+      },
+      {
+        "word": "бы",
+        "start": 57.5,
+        "end": 58.333,
+        "utterance_index": 2,
+        "char_start": 113,
+        "char_end": 115
+      },
+      {
+        "word": "отдельно",
+        "start": 58.333,
+        "end": 59.167,
+        "utterance_index": 2,
+        "char_start": 116,
+        "char_end": 124
+      },
+      {
+        "word": "идёт",
+        "start": 59.167,
+        "end": 60.0,
+        "utterance_index": 2,
+        "char_start": 125,
+        "char_end": 129
+      },
+      {
+        "word": "Сейчас",
+        "start": 60.0,
+        "end": 60.36,
+        "utterance_index": 3,
+        "char_start": 0,
+        "char_end": 6
+      },
+      {
+        "word": "он",
+        "start": 60.36,
+        "end": 60.719,
+        "utterance_index": 3,
+        "char_start": 7,
+        "char_end": 9
+      },
+      {
+        "word": "э-э",
+        "start": 60.719,
+        "end": 61.079,
+        "utterance_index": 3,
+        "char_start": 11,
+        "char_end": 14
+      },
+      {
+        "word": "он",
+        "start": 61.079,
+        "end": 61.439,
+        "utterance_index": 3,
+        "char_start": 16,
+        "char_end": 18
+      },
+      {
+        "word": "посчитался",
+        "start": 61.439,
+        "end": 61.798,
+        "utterance_index": 3,
+        "char_start": 19,
+        "char_end": 29
+      },
+      {
+        "word": "как",
+        "start": 61.798,
+        "end": 62.158,
+        "utterance_index": 3,
+        "char_start": 30,
+        "char_end": 33
+      },
+      {
+        "word": "любимый",
+        "start": 62.158,
+        "end": 62.518,
+        "utterance_index": 3,
+        "char_start": 34,
+        "char_end": 41
+      },
+      {
+        "word": "Да",
+        "start": 62.518,
+        "end": 62.877,
+        "utterance_index": 3,
+        "char_start": 43,
+        "char_end": 45
+      },
+      {
+        "word": "восемьдесят",
+        "start": 62.877,
+        "end": 63.237,
+        "utterance_index": 3,
+        "char_start": 47,
+        "char_end": 58
+      },
+      {
+        "word": "четыре",
+        "start": 63.237,
+        "end": 63.597,
+        "utterance_index": 3,
+        "char_start": 59,
+        "char_end": 65
+      },
+      {
+        "word": "А",
+        "start": 63.597,
+        "end": 63.956,
+        "utterance_index": 3,
+        "char_start": 67,
+        "char_end": 68
+      },
+      {
+        "word": "и",
+        "start": 63.956,
+        "end": 64.316,
+        "utterance_index": 3,
+        "char_start": 70,
+        "char_end": 71
+      },
+      {
+        "word": "остался",
+        "start": 64.316,
+        "end": 64.676,
+        "utterance_index": 3,
+        "char_start": 72,
+        "char_end": 79
+      },
+      {
+        "word": "любимый",
+        "start": 64.676,
+        "end": 65.036,
+        "utterance_index": 3,
+        "char_start": 80,
+        "char_end": 87
+      },
+      {
+        "word": "И",
+        "start": 65.036,
+        "end": 65.395,
+        "utterance_index": 3,
+        "char_start": 89,
+        "char_end": 90
+      },
+      {
+        "word": "остался",
+        "start": 65.395,
+        "end": 65.755,
+        "utterance_index": 3,
+        "char_start": 91,
+        "char_end": 98
+      },
+      {
+        "word": "Хорошо",
+        "start": 65.755,
+        "end": 66.115,
+        "utterance_index": 3,
+        "char_start": 100,
+        "char_end": 106
+      },
+      {
+        "word": "Только",
+        "start": 66.115,
+        "end": 66.474,
+        "utterance_index": 3,
+        "char_start": 108,
+        "char_end": 114
+      },
+      {
+        "word": "один",
+        "start": 66.474,
+        "end": 66.834,
+        "utterance_index": 3,
+        "char_start": 115,
+        "char_end": 119
+      },
+      {
+        "word": "раз",
+        "start": 66.834,
+        "end": 67.194,
+        "utterance_index": 3,
+        "char_start": 120,
+        "char_end": 123
+      },
+      {
+        "word": "можно",
+        "start": 67.194,
+        "end": 67.553,
+        "utterance_index": 3,
+        "char_start": 124,
+        "char_end": 129
+      },
+      {
+        "word": "сутки",
+        "start": 67.553,
+        "end": 67.913,
+        "utterance_index": 3,
+        "char_start": 130,
+        "char_end": 135
+      },
+      {
+        "word": "менять",
+        "start": 67.913,
+        "end": 68.273,
+        "utterance_index": 3,
+        "char_start": 136,
+        "char_end": 142
+      },
+      {
+        "word": "А",
+        "start": 68.273,
+        "end": 68.632,
+        "utterance_index": 3,
+        "char_start": 144,
+        "char_end": 145
+      },
+      {
+        "word": "Один",
+        "start": 68.632,
+        "end": 68.992,
+        "utterance_index": 3,
+        "char_start": 147,
+        "char_end": 151
+      }
+    ],
+    "word_timestamps_method": "uniform_chunked_fallback_v1"
+  }
+}

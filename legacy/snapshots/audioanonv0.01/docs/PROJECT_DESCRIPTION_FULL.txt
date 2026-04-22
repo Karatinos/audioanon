@@ -1,0 +1,236 @@
+﻿Название проекта: AudioAnon v0.01
+Профиль: Информационная безопасность (Blue Team)
+Тип проекта: Локальная система деидентификации речевых диалогов для безопасной речевой аналитики
+Расположение проекта: C:\audioanon-gigaam\audioanonv0.01
+
+============================================================
+1. ЦЕЛЬ И ПРОБЛЕМА
+============================================================
+
+Входные данные: аудиозаписи диалогов клиент-сотрудник (магазины, рестораны, сервис).
+Риски ИБ:
+1) Утечка ПДн по тексту: ФИО, номер телефона.
+2) Утечка биометрии: узнаваемый голос клиента.
+
+Цель AudioAnon:
+1) Искажать голос в аудио (анонимизация биометрии).
+2) Выявлять интервалы, где звучат телефон и ФИО.
+3) Автоматически редактировать аудио по этим интервалам (mute), сохраняя остальную часть разговора.
+
+Итог: на выходе получаем деидентифицированные аудиофайлы, пригодные для анализа качества обслуживания без раскрытия персональных данных.
+
+============================================================
+2. ВЫСОКОУРОВНЕВАЯ АРХИТЕКТУРА
+============================================================
+
+Пайплайн:
+input wav -> voice distortion -> ASR + word timestamps -> LLM (phone/fio spans) -> merge spans -> audio redaction -> output wav
+
+Модули:
+1) modules/asr/asr_server.py
+2) modules/voice/voice_service.py
+3) modules/phone/detect_phone_spans_llm.py
+4) modules/fio/detect_fio_spans_llm.py
+5) scripts/merge_redaction_spans.py
+6) scripts/apply_audio_redaction.py
+7) run_pipeline.py (оркестратор)
+
+Директории данных:
+- data/raw_wav                 исходные файлы
+- data/voice_tinted            искаженный голос
+- data/transcripts             JSON транскрипты с word_timestamps
+- data/phone_spans             интервалы телефона
+- data/fio_spans               интервалы ФИО
+- data/redaction_spans         объединенные интервалы для вырезки/заглушки
+- data/deidentified_wav        конечные деидентифицированные аудио
+
+============================================================
+3. МОДЕЛИ И КОМПОНЕНТЫ
+============================================================
+
+3.1 ASR модель
+- Модель: gigaam-v3:e2e_rnnt
+- Роль: преобразование речи в текст + таймкоды слов.
+- Где работает: локально на вашем ПК через FastAPI ASR сервис.
+- Использование GPU: torch выбирает device='cuda' при доступной NVIDIA (GTX 1070).
+
+3.2 LLM модель
+- Модель: qwen2.5:3b (через Ollama CLI).
+- Роль: детекция PII-интервалов по word_timestamps:
+  - phone: последовательности цифр/слов-числительных (ноль, один, два ...)
+  - fio: фрагменты, где называют ФИО (приоритет после якорной фразы).
+- Где работает: локально, без отправки данных во внешний API.
+
+3.3 Голосовой модуль
+- Основан на ffmpeg-фильтрах.
+- Роль: изменение тембра/высоты голоса при сохранении разборчивости речи.
+- Не требует отдельной ML-модели.
+
+============================================================
+4. ЛОГИКА РАБОТЫ КАЖДОГО МОДУЛЯ
+============================================================
+
+4.1 ASR (modules/asr/asr_server.py)
+Эндпоинты:
+- GET /health
+- POST /transcribe_file (multipart: file, asr_model)
+- POST /vad_and_transcribe (json: s3_url, asr_model)
+
+Что делает:
+1) Загружает модель GigaAM (кеширует в памяти процесса).
+2) Получает wav.
+3) Вызывает transcribe_longform().
+4) Если VAD недоступен (например, pyannote model не загружена), переключается на chunked fallback.
+5) Строит word_timestamps: word/start/end/char offsets.
+6) Возвращает JSON result.
+
+Выход:
+- utterances (крупные сегменты)
+- word_timestamps (слова и таймкоды)
+- word_timestamps_method
+
+4.2 Voice (modules/voice/voice_service.py)
+Эндпоинты:
+- GET /
+- POST /process (multipart: file, voice_semitones, voice_mix)
+
+Что делает:
+1) Принимает wav/mp3.
+2) Строит ffmpeg filter graph.
+3) Применяет pitch + eq + mix (или fallback без rubberband).
+4) Возвращает обработанный аудиопоток.
+
+Ключевые параметры:
+- voice_semitones: сдвиг высоты
+- voice_mix: доля обработанной ветки
+
+4.3 Phone detector (modules/phone/detect_phone_spans_llm.py)
+Вход: transcripts/*.json
+Что делает:
+1) Берет word_timestamps.
+2) Формирует prompt для LLM.
+3) Вызывает локальный ollama run.
+4) Ожидает JSON со span индексами.
+5) Конвертирует индексы в time spans (start/end/duration/text).
+6) При ошибке LLM использует heuristic fallback.
+
+Выход: phone_spans/*.json
+
+4.4 FIO detector (modules/fio/detect_fio_spans_llm.py)
+Вход: transcripts/*.json
+Что делает:
+1) Берет word_timestamps.
+2) Формирует prompt для поиска ФИО.
+3) Вызывает локальный ollama run.
+4) Конвертирует span индексы в интервалы времени.
+5) При ошибках использует fallback-эвристику.
+
+Выход: fio_spans/*.json
+
+4.5 Merge spans (scripts/merge_redaction_spans.py)
+Что делает:
+1) Читает phone_spans и fio_spans по каждому файлу.
+2) Добавляет небольшой padding (по умолчанию 150ms).
+3) Сортирует и объединяет пересекающиеся интервалы.
+4) Сохраняет redaction_spans JSON.
+
+4.6 Audio redaction (scripts/apply_audio_redaction.py)
+Что делает:
+1) Берет audio из voice_tinted.
+2) Берет redaction_spans.
+3) Создает ffmpeg filter_complex с volume=0 на чувствительных интервалах.
+4) Записывает деидентифицированный wav.
+
+Итог: в одном файле одновременно решены три задачи:
+- голос анонимизирован,
+- телефон заглушен,
+- ФИО заглушено.
+
+============================================================
+5. КАК ЗАПУСКАТЬ ПРОЕКТ У ВАС
+============================================================
+
+5.1 Установка зависимостей
+cd C:\audioanon-gigaam\audioanonv0.01
+C:\audioanon-gigaam\.venv\Scripts\python.exe -m pip install -r requirements.txt
+
+5.2 Проверка инструментов
+ffmpeg -version
+C:\audioanon-gigaam\tools\ollama\ollama.exe --version
+
+5.3 Проверка LLM модели
+$env:OLLAMA_MODELS = "C:\audioanon-gigaam\models-ollama"
+C:\audioanon-gigaam\tools\ollama\ollama.exe pull qwen2.5:3b
+
+5.4 Поднять ASR и Voice сервисы
+Окно 1:
+cd C:\audioanon-gigaam\audioanonv0.01
+C:\audioanon-gigaam\.venv\Scripts\python.exe -m uvicorn modules.asr.asr_server:app --host 127.0.0.1 --port 8080
+
+Окно 2:
+cd C:\audioanon-gigaam\audioanonv0.01
+C:\audioanon-gigaam\.venv\Scripts\python.exe -m uvicorn modules.voice.voice_service:app --host 127.0.0.1 --port 8001
+
+5.5 Единый запуск пайплайна
+Окно 3:
+cd C:\audioanon-gigaam\audioanonv0.01
+$env:OLLAMA_MODELS = "C:\audioanon-gigaam\models-ollama"
+C:\audioanon-gigaam\.venv\Scripts\python.exe run_pipeline.py --input-dir C:\audioanon-gigaam\data\raw_wav
+
+Финальный результат:
+C:\audioanon-gigaam\audioanonv0.01\data\deidentified_wav
+
+============================================================
+6. ИНТЕГРАЦИЯ И СВЯЗИ МЕЖДУ МОДУЛЯМИ
+============================================================
+
+Зависимости по данным:
+1) raw_wav -> voice_tinted
+2) raw_wav -> transcripts
+3) transcripts -> phone_spans
+4) transcripts -> fio_spans
+5) phone_spans + fio_spans -> redaction_spans
+6) voice_tinted + redaction_spans -> deidentified_wav
+
+Ключевой интеграционный контракт:
+- Все детекторы работают с единым форматом word_timestamps.
+- Все спаны приводятся к start/end в секундах.
+- Финальный редактор работает только со временем, а не текстом.
+
+============================================================
+7. БЕЗОПАСНОСТЬ (BLUE TEAM ФОКУС)
+============================================================
+
+7.1 Контроль периметра данных
+- Обработка полностью локальная.
+- Нет обязательной отправки аудио во внешний API.
+- LLM запускается на локальном рантайме.
+
+7.2 Снижение риска утечки ПДн
+- Удаление/заглушка участков с телефоном и ФИО.
+- Анонимизация голоса.
+
+7.3 Аудит и воспроизводимость
+- Каждый этап формирует файлы-артефакты (JSON + WAV).
+- Пайплайн воспроизводим на одинаковом наборе входов.
+
+7.4 Ограничения
+- Возможны false positive/false negative на шумных записях.
+- Рекомендуется ручная верификация выборки и настройка порогов.
+
+============================================================
+8. НАПРАВЛЕНИЯ РАЗВИТИЯ ДО v1.0
+============================================================
+
+1) Добавить unit/integration tests.
+2) Добавить метрики качества: precision/recall по phone/fio.
+3) Добавить режимы redaction: mute/beep/cut.
+4) Добавить policy-конфиг уровней строгости.
+5) Добавить UI-панель мониторинга прогресса.
+6) Сформировать Docker/Compose для одношагового развертывания.
+
+============================================================
+9. КРАТКИЙ ВЫВОД
+============================================================
+
+AudioAnon v0.01 решает практическую Blue Team задачу: перед передачей записей в речевую аналитику автоматически удаляет текстовые ПДн и биометрические признаки голоса. Архитектура модульная, локальная, расширяемая и ориентирована на внедрение в контуры ИБ организаций с требованиями по защите персональных данных.

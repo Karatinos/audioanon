@@ -1,0 +1,30 @@
+﻿AUDIOANON v0.01 - QUICK START (Windows PowerShell)
+
+1) Open terminal:
+cd C:\audioanon-gigaam\audioanonv0.01
+
+2) Install dependencies in your existing venv (or project venv):
+C:\audioanon-gigaam\.venv\Scripts\python.exe -m pip install -r requirements.txt
+
+3) Ensure ffmpeg exists:
+ffmpeg -version
+
+4) Ensure Ollama model is pulled:
+$env:OLLAMA_MODELS = "C:\audioanon-gigaam\models-ollama"
+C:\audioanon-gigaam\tools\ollama\ollama.exe pull qwen2.5:3b
+
+5) Start ASR server (window 1):
+cd C:\audioanon-gigaam\audioanonv0.01
+C:\audioanon-gigaam\.venv\Scripts\python.exe -m uvicorn modules.asr.asr_server:app --host 127.0.0.1 --port 8080
+
+6) Start Voice server (window 2):
+cd C:\audioanon-gigaam\audioanonv0.01
+C:\audioanon-gigaam\.venv\Scripts\python.exe -m uvicorn modules.voice.voice_service:app --host 127.0.0.1 --port 8001
+
+7) Run full pipeline (window 3):
+cd C:\audioanon-gigaam\audioanonv0.01
+$env:OLLAMA_MODELS = "C:\audioanon-gigaam\models-ollama"
+C:\audioanon-gigaam\.venv\Scripts\python.exe run_pipeline.py --input-dir C:\audioanon-gigaam\data\raw_wav
+
+Result:
+C:\audioanon-gigaam\audioanonv0.01\data\deidentified_wav

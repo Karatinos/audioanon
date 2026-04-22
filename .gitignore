@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual envs
+.venv/
+venv/
+env/
+
+# IDE
+.idea/
+.vscode/
+
+# Runtime artifacts
+models-cache/
+*.log
+*.tmp
+*.part
+
+# Data (keep local, do not publish raw/generated audio)
+data/**
+!data/.gitkeep
+
+# OS
+.DS_Store
+Thumbs.db

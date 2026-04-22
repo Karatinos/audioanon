@@ -1,0 +1,18 @@
+{
+  "source_file": "C:\\audioanon-gigaam\\audioanonv0.01\\data\\transcripts\\audio_with_phone_and_name.json",
+  "method": "llm",
+  "phone_spans": [
+    {
+      "start_index": 20,
+      "end_index": 20,
+      "start": 19.048,
+      "end": 20.0,
+      "duration": 0.952,
+      "confidence": 1.0,
+      "reason": "PHONE_NUMBER",
+      "normalized_phone": "7916280952",
+      "text": "7916280952"
+    }
+  ],
+  "count": 1
+}

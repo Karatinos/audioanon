@@ -1,0 +1,289 @@
+{
+  "asr_model": "gigaam-v3:e2e_rnnt",
+  "filename": "audio_with_phone_and_name.wav",
+  "result": {
+    "utterances": [
+      {
+        "transcription": "Здравствуйте, добро пожаловать в магазин. Здравствуйте! Так, всё пробило оплата картой наличными картой. Хорошо, предлагаю программу лояльности, подскажите свой номер 7916280952.",
+        "boundaries": [
+          0.0,
+          20.0
+        ]
+      },
+      {
+        "transcription": "А, Алексей? Да, Алексей. Хорошо. Угу. Пробило. Всё, хорошего дня, до свидания.",
+        "boundaries": [
+          20.0,
+          30.888
+        ]
+      }
+    ],
+    "word_timestamps": [
+      {
+        "word": "Здравствуйте",
+        "start": 0.0,
+        "end": 0.952,
+        "utterance_index": 0,
+        "char_start": 0,
+        "char_end": 12
+      },
+      {
+        "word": "добро",
+        "start": 0.952,
+        "end": 1.905,
+        "utterance_index": 0,
+        "char_start": 14,
+        "char_end": 19
+      },
+      {
+        "word": "пожаловать",
+        "start": 1.905,
+        "end": 2.857,
+        "utterance_index": 0,
+        "char_start": 20,
+        "char_end": 30
+      },
+      {
+        "word": "в",
+        "start": 2.857,
+        "end": 3.81,
+        "utterance_index": 0,
+        "char_start": 31,
+        "char_end": 32
+      },
+      {
+        "word": "магазин",
+        "start": 3.81,
+        "end": 4.762,
+        "utterance_index": 0,
+        "char_start": 33,
+        "char_end": 40
+      },
+      {
+        "word": "Здравствуйте",
+        "start": 4.762,
+        "end": 5.714,
+        "utterance_index": 0,
+        "char_start": 42,
+        "char_end": 54
+      },
+      {
+        "word": "Так",
+        "start": 5.714,
+        "end": 6.667,
+        "utterance_index": 0,
+        "char_start": 56,
+        "char_end": 59
+      },
+      {
+        "word": "всё",
+        "start": 6.667,
+        "end": 7.619,
+        "utterance_index": 0,
+        "char_start": 61,
+        "char_end": 64
+      },
+      {
+        "word": "пробило",
+        "start": 7.619,
+        "end": 8.571,
+        "utterance_index": 0,
+        "char_start": 65,
+        "char_end": 72
+      },
+      {
+        "word": "оплата",
+        "start": 8.571,
+        "end": 9.524,
+        "utterance_index": 0,
+        "char_start": 73,
+        "char_end": 79
+      },
+      {
+        "word": "картой",
+        "start": 9.524,
+        "end": 10.476,
+        "utterance_index": 0,
+        "char_start": 80,
+        "char_end": 86
+      },
+      {
+        "word": "наличными",
+        "start": 10.476,
+        "end": 11.429,
+        "utterance_index": 0,
+        "char_start": 87,
+        "char_end": 96
+      },
+      {
+        "word": "картой",
+        "start": 11.429,
+        "end": 12.381,
+        "utterance_index": 0,
+        "char_start": 97,
+        "char_end": 103
+      },
+      {
+        "word": "Хорошо",
+        "start": 12.381,
+        "end": 13.333,
+        "utterance_index": 0,
+        "char_start": 105,
+        "char_end": 111
+      },
+      {
+        "word": "предлагаю",
+        "start": 13.333,
+        "end": 14.286,
+        "utterance_index": 0,
+        "char_start": 113,
+        "char_end": 122
+      },
+      {
+        "word": "программу",
+        "start": 14.286,
+        "end": 15.238,
+        "utterance_index": 0,
+        "char_start": 123,
+        "char_end": 132
+      },
+      {
+        "word": "лояльности",
+        "start": 15.238,
+        "end": 16.19,
+        "utterance_index": 0,
+        "char_start": 133,
+        "char_end": 143
+      },
+      {
+        "word": "подскажите",
+        "start": 16.19,
+        "end": 17.143,
+        "utterance_index": 0,
+        "char_start": 145,
+        "char_end": 155
+      },
+      {
+        "word": "свой",
+        "start": 17.143,
+        "end": 18.095,
+        "utterance_index": 0,
+        "char_start": 156,
+        "char_end": 160
+      },
+      {
+        "word": "номер",
+        "start": 18.095,
+        "end": 19.048,
+        "utterance_index": 0,
+        "char_start": 161,
+        "char_end": 166
+      },
+      {
+        "word": "7916280952",
+        "start": 19.048,
+        "end": 20.0,
+        "utterance_index": 0,
+        "char_start": 167,
+        "char_end": 177
+      },
+      {
+        "word": "А",
+        "start": 20.0,
+        "end": 20.907,
+        "utterance_index": 1,
+        "char_start": 0,
+        "char_end": 1
+      },
+      {
+        "word": "Алексей",
+        "start": 20.907,
+        "end": 21.815,
+        "utterance_index": 1,
+        "char_start": 3,
+        "char_end": 10
+      },
+      {
+        "word": "Да",
+        "start": 21.815,
+        "end": 22.722,
+        "utterance_index": 1,
+        "char_start": 12,
+        "char_end": 14
+      },
+      {
+        "word": "Алексей",
+        "start": 22.722,
+        "end": 23.629,
+        "utterance_index": 1,
+        "char_start": 16,
+        "char_end": 23
+      },
+      {
+        "word": "Хорошо",
+        "start": 23.629,
+        "end": 24.537,
+        "utterance_index": 1,
+        "char_start": 25,
+        "char_end": 31
+      },
+      {
+        "word": "Угу",
+        "start": 24.537,
+        "end": 25.444,
+        "utterance_index": 1,
+        "char_start": 33,
+        "char_end": 36
+      },
+      {
+        "word": "Пробило",
+        "start": 25.444,
+        "end": 26.351,
+        "utterance_index": 1,
+        "char_start": 38,
+        "char_end": 45
+      },
+      {
+        "word": "Всё",
+        "start": 26.351,
+        "end": 27.259,
+        "utterance_index": 1,
+        "char_start": 47,
+        "char_end": 50
+      },
+      {
+        "word": "хорошего",
+        "start": 27.259,
+        "end": 28.166,
+        "utterance_index": 1,
+        "char_start": 52,
+        "char_end": 60
+      },
+      {
+        "word": "дня",
+        "start": 28.166,
+        "end": 29.073,
+        "utterance_index": 1,
+        "char_start": 61,
+        "char_end": 64
+      },
+      {
+        "word": "до",
+        "start": 29.073,
+        "end": 29.981,
+        "utterance_index": 1,
+        "char_start": 66,
+        "char_end": 68
+      },
+      {
+        "word": "свидания",
+        "start": 29.981,
+        "end": 30.888,
+        "utterance_index": 1,
+        "char_start": 69,
+        "char_end": 77
+      }
+    ],
+    "word_timestamps_method": "uniform_chunked_fallback_v1"
+  }
+}

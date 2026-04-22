@@ -1,0 +1,11 @@
+{
+  "source_transcript": "C:\\audioanon-gigaam\\audioanonv0.01\\data\\transcripts\\audio_with_phone_and_name.json",
+  "redaction_spans": [
+    {
+      "start": 18.898,
+      "end": 20.15,
+      "source": "phone"
+    }
+  ],
+  "count": 1
+}

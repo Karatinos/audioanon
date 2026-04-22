@@ -1,0 +1,356 @@
+{
+  "asr_model": "gigaam-v3:e2e_rnnt",
+  "filename": "10_48_54-10_50_57.wav",
+  "result": {
+    "utterances": [
+      {
+        "transcription": "Я ещё думаю, а что за таблички? Целый пьёшь, так ты знаешь. Я думаю на... А ты уже выпил чуть-чуть? Ну, вы",
+        "boundaries": [
+          0.0,
+          20.0
+        ]
+      },
+      {
+        "transcription": "Добрый день. Пожалуйста.",
+        "boundaries": [
+          20.0,
+          40.0
+        ]
+      },
+      {
+        "transcription": "Раз можете оплатить.",
+        "boundaries": [
+          40.0,
+          60.0
+        ]
+      },
+      {
+        "transcription": "Первый человек опять он опять долго думает. Ничего страшного.",
+        "boundaries": [
+          60.0,
+          80.0
+        ]
+      },
+      {
+        "transcription": "",
+        "boundaries": [
+          80.0,
+          100.0
+        ]
+      },
+      {
+        "transcription": "",
+        "boundaries": [
+          100.0,
+          120.0
+        ]
+      },
+      {
+        "transcription": "",
+        "boundaries": [
+          120.0,
+          129.024
+        ]
+      }
+    ],
+    "word_timestamps": [
+      {
+        "word": "Я",
+        "start": 0.0,
+        "end": 0.909,
+        "utterance_index": 0,
+        "char_start": 0,
+        "char_end": 1
+      },
+      {
+        "word": "ещё",
+        "start": 0.909,
+        "end": 1.818,
+        "utterance_index": 0,
+        "char_start": 2,
+        "char_end": 5
+      },
+      {
+        "word": "думаю",
+        "start": 1.818,
+        "end": 2.727,
+        "utterance_index": 0,
+        "char_start": 6,
+        "char_end": 11
+      },
+      {
+        "word": "а",
+        "start": 2.727,
+        "end": 3.636,
+        "utterance_index": 0,
+        "char_start": 13,
+        "char_end": 14
+      },
+      {
+        "word": "что",
+        "start": 3.636,
+        "end": 4.545,
+        "utterance_index": 0,
+        "char_start": 15,
+        "char_end": 18
+      },
+      {
+        "word": "за",
+        "start": 4.545,
+        "end": 5.455,
+        "utterance_index": 0,
+        "char_start": 19,
+        "char_end": 21
+      },
+      {
+        "word": "таблички",
+        "start": 5.455,
+        "end": 6.364,
+        "utterance_index": 0,
+        "char_start": 22,
+        "char_end": 30
+      },
+      {
+        "word": "Целый",
+        "start": 6.364,
+        "end": 7.273,
+        "utterance_index": 0,
+        "char_start": 32,
+        "char_end": 37
+      },
+      {
+        "word": "пьёшь",
+        "start": 7.273,
+        "end": 8.182,
+        "utterance_index": 0,
+        "char_start": 38,
+        "char_end": 43
+      },
+      {
+        "word": "так",
+        "start": 8.182,
+        "end": 9.091,
+        "utterance_index": 0,
+        "char_start": 45,
+        "char_end": 48
+      },
+      {
+        "word": "ты",
+        "start": 9.091,
+        "end": 10.0,
+        "utterance_index": 0,
+        "char_start": 49,
+        "char_end": 51
+      },
+      {
+        "word": "знаешь",
+        "start": 10.0,
+        "end": 10.909,
+        "utterance_index": 0,
+        "char_start": 52,
+        "char_end": 58
+      },
+      {
+        "word": "Я",
+        "start": 10.909,
+        "end": 11.818,
+        "utterance_index": 0,
+        "char_start": 60,
+        "char_end": 61
+      },
+      {
+        "word": "думаю",
+        "start": 11.818,
+        "end": 12.727,
+        "utterance_index": 0,
+        "char_start": 62,
+        "char_end": 67
+      },
+      {
+        "word": "на",
+        "start": 12.727,
+        "end": 13.636,
+        "utterance_index": 0,
+        "char_start": 68,
+        "char_end": 70
+      },
+      {
+        "word": "А",
+        "start": 13.636,
+        "end": 14.545,
+        "utterance_index": 0,
+        "char_start": 74,
+        "char_end": 75
+      },
+      {
+        "word": "ты",
+        "start": 14.545,
+        "end": 15.455,
+        "utterance_index": 0,
+        "char_start": 76,
+        "char_end": 78
+      },
+      {
+        "word": "уже",
+        "start": 15.455,
+        "end": 16.364,
+        "utterance_index": 0,
+        "char_start": 79,
+        "char_end": 82
+      },
+      {
+        "word": "выпил",
+        "start": 16.364,
+        "end": 17.273,
+        "utterance_index": 0,
+        "char_start": 83,
+        "char_end": 88
+      },
+      {
+        "word": "чуть-чуть",
+        "start": 17.273,
+        "end": 18.182,
+        "utterance_index": 0,
+        "char_start": 89,
+        "char_end": 98
+      },
+      {
+        "word": "Ну",
+        "start": 18.182,
+        "end": 19.091,
+        "utterance_index": 0,
+        "char_start": 100,
+        "char_end": 102
+      },
+      {
+        "word": "вы",
+        "start": 19.091,
+        "end": 20.0,
+        "utterance_index": 0,
+        "char_start": 104,
+        "char_end": 106
+      },
+      {
+        "word": "Добрый",
+        "start": 20.0,
+        "end": 26.667,
+        "utterance_index": 1,
+        "char_start": 0,
+        "char_end": 6
+      },
+      {
+        "word": "день",
+        "start": 26.667,
+        "end": 33.333,
+        "utterance_index": 1,
+        "char_start": 7,
+        "char_end": 11
+      },
+      {
+        "word": "Пожалуйста",
+        "start": 33.333,
+        "end": 40.0,
+        "utterance_index": 1,
+        "char_start": 13,
+        "char_end": 23
+      },
+      {
+        "word": "Раз",
+        "start": 40.0,
+        "end": 46.667,
+        "utterance_index": 2,
+        "char_start": 0,
+        "char_end": 3
+      },
+      {
+        "word": "можете",
+        "start": 46.667,
+        "end": 53.333,
+        "utterance_index": 2,
+        "char_start": 4,
+        "char_end": 10
+      },
+      {
+        "word": "оплатить",
+        "start": 53.333,
+        "end": 60.0,
+        "utterance_index": 2,
+        "char_start": 11,
+        "char_end": 19
+      },
+      {
+        "word": "Первый",
+        "start": 60.0,
+        "end": 62.222,
+        "utterance_index": 3,
+        "char_start": 0,
+        "char_end": 6
+      },
+      {
+        "word": "человек",
+        "start": 62.222,
+        "end": 64.444,
+        "utterance_index": 3,
+        "char_start": 7,
+        "char_end": 14
+      },
+      {
+        "word": "опять",
+        "start": 64.444,
+        "end": 66.667,
+        "utterance_index": 3,
+        "char_start": 15,
+        "char_end": 20
+      },
+      {
+        "word": "он",
+        "start": 66.667,
+        "end": 68.889,
+        "utterance_index": 3,
+        "char_start": 21,
+        "char_end": 23
+      },
+      {
+        "word": "опять",
+        "start": 68.889,
+        "end": 71.111,
+        "utterance_index": 3,
+        "char_start": 24,
+        "char_end": 29
+      },
+      {
+        "word": "долго",
+        "start": 71.111,
+        "end": 73.333,
+        "utterance_index": 3,
+        "char_start": 30,
+        "char_end": 35
+      },
+      {
+        "word": "думает",
+        "start": 73.333,
+        "end": 75.556,
+        "utterance_index": 3,
+        "char_start": 36,
+        "char_end": 42
+      },
+      {
+        "word": "Ничего",
+        "start": 75.556,
+        "end": 77.778,
+        "utterance_index": 3,
+        "char_start": 44,
+        "char_end": 50
+      },
+      {
+        "word": "страшного",
+        "start": 77.778,
+        "end": 80.0,
+        "utterance_index": 3,
+        "char_start": 51,
+        "char_end": 60
+      }
+    ],
+    "word_timestamps_method": "uniform_chunked_fallback_v1"
+  }
+}
